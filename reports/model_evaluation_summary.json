@@ -1,0 +1,212 @@
+{
+  "dataset": {
+    "rows": 73000,
+    "start_date": "2023-01-01",
+    "end_date": "2024-12-31",
+    "missing_values": 0,
+    "net_revenue_cr": 4113.38,
+    "gross_sales_cr": 4570.81,
+    "discount_leakage_cr": 457.43,
+    "units_sold": 1817305,
+    "avg_rating": 4.249
+  },
+  "statistical_tests": {
+    "promo_units": {
+      "valid": true,
+      "group_a": "Yes",
+      "group_b": "No",
+      "n_a": 21849,
+      "n_b": 51151,
+      "mean_a": 24.8810471875143,
+      "mean_b": 24.90037340423452,
+      "pct_diff": -0.07761416427969453,
+      "t_stat": -0.16935336496736797,
+      "p_value": 0.8655195307540596,
+      "cohens_d": -0.001367989804931238,
+      "is_significant": false
+    },
+    "promo_revenue": {
+      "valid": true,
+      "group_a": "Yes",
+      "group_b": "No",
+      "n_a": 21849,
+      "n_b": 51151,
+      "mean_a": 562328.9096708316,
+      "mean_b": 563966.6578882915,
+      "pct_diff": -0.2903980571461875,
+      "t_stat": -0.41123824081216703,
+      "p_value": 0.6808999739307992,
+      "cohens_d": -0.003319804110040169,
+      "is_significant": false
+    },
+    "holiday_revenue": {
+      "valid": true,
+      "group_a": "1",
+      "group_b": "0",
+      "n_a": 897,
+      "n_b": 72103,
+      "mean_a": 549462.781380156,
+      "mean_b": 563650.8155020457,
+      "pct_diff": -2.5171673191410697,
+      "t_stat": -0.8643561604788061,
+      "p_value": 0.3876178314656521,
+      "cohens_d": -0.028881741210434464,
+      "is_significant": false
+    },
+    "customer_revenue": {
+      "valid": true,
+      "group_a": "Returning",
+      "group_b": "New",
+      "n_a": 43782,
+      "n_b": 29218,
+      "mean_a": 562791.8964843429,
+      "mean_b": 564502.2949265692,
+      "pct_diff": -0.30299229207718903,
+      "t_stat": -0.4579070466868787,
+      "p_value": 0.6470208193098558,
+      "cohens_d": -0.003461105513271354,
+      "is_significant": false
+    },
+    "customer_payment_chi2": {
+      "valid": true,
+      "chi2": 3.1529262547459287,
+      "p_value": 0.36864262044295465,
+      "dof": 3,
+      "cramers_v": 0.0065719685492976855,
+      "is_significant": false
+    }
+  },
+  "forecasting": {
+    "monthly_best_model": "Moving Average",
+    "monthly_projected_6m_cr": 1034.01,
+    "monthly_metrics": [
+      {
+        "Model": "Moving Average",
+        "MAPE (%)": 2.08,
+        "RMSE (\u20b9 Cr)": 3.98,
+        "MAE (\u20b9 Cr)": 3.57
+      },
+      {
+        "Model": "Damped Holt ETS",
+        "MAPE (%)": 2.72,
+        "RMSE (\u20b9 Cr)": 5.42,
+        "MAE (\u20b9 Cr)": 4.62
+      },
+      {
+        "Model": "Gradient Boosting (Lag)",
+        "MAPE (%)": 3.12,
+        "RMSE (\u20b9 Cr)": 6.83,
+        "MAE (\u20b9 Cr)": 5.4
+      }
+    ],
+    "weekly_best_model": "Damped Holt ETS",
+    "weekly_projected_12w_cr": 472.62,
+    "weekly_metrics": [
+      {
+        "Model": "Damped Holt ETS",
+        "MAPE (%)": 1.93,
+        "RMSE (\u20b9 Cr)": 0.9,
+        "MAE (\u20b9 Cr)": 0.76
+      },
+      {
+        "Model": "Moving Average",
+        "MAPE (%)": 2.26,
+        "RMSE (\u20b9 Cr)": 1.03,
+        "MAE (\u20b9 Cr)": 0.88
+      },
+      {
+        "Model": "Gradient Boosting (Lag)",
+        "MAPE (%)": 3.18,
+        "RMSE (\u20b9 Cr)": 1.5,
+        "MAE (\u20b9 Cr)": 1.23
+      }
+    ]
+  },
+  "segmentation": {
+    "n_clusters": 3,
+    "silhouette_score": 0.349,
+    "pca_var_explained_pct": 72.3,
+    "profiles": [
+      {
+        "Segment": "Flagship Leaders",
+        "Stores": 4,
+        "Avg_Revenue_Cr": 518.6238403593875,
+        "Avg_Units": 228277.25,
+        "Avg_Rating": 4.250594597452597,
+        "Avg_Discount_Pct": 10.043219971999555,
+        "Avg_Promo_Pct": 29.694507193966665,
+        "Avg_Returning_Pct": 59.866314584133846
+      },
+      {
+        "Segment": "Balanced Performers",
+        "Stores": 2,
+        "Avg_Revenue_Cr": 513.48654918235,
+        "Avg_Units": 228559.0,
+        "Avg_Rating": 4.246795132043056,
+        "Avg_Discount_Pct": 10.014281229076119,
+        "Avg_Promo_Pct": 30.34187280021287,
+        "Avg_Returning_Pct": 60.4577239188847
+      },
+      {
+        "Segment": "Growth Opportunities",
+        "Stores": 2,
+        "Avg_Revenue_Cr": 505.95491335097495,
+        "Avg_Units": 223539.0,
+        "Avg_Rating": 4.249722665943599,
+        "Avg_Discount_Pct": 9.93985180115801,
+        "Avg_Promo_Pct": 29.986762366893423,
+        "Avg_Returning_Pct": 59.70747508406939
+      }
+    ],
+    "store_assignments": [
+      {
+        "Store_Location": "Delhi",
+        "Region": "North",
+        "Segment": "Flagship Leaders",
+        "Revenue_Cr": 522.30642638365
+      },
+      {
+        "Store_Location": "Bangalore",
+        "Region": "South",
+        "Segment": "Flagship Leaders",
+        "Revenue_Cr": 518.62766058725
+      },
+      {
+        "Store_Location": "Mumbai",
+        "Region": "West",
+        "Segment": "Flagship Leaders",
+        "Revenue_Cr": 516.9675266914501
+      },
+      {
+        "Store_Location": "Chennai",
+        "Region": "South",
+        "Segment": "Flagship Leaders",
+        "Revenue_Cr": 516.5937477752
+      },
+      {
+        "Store_Location": "Pune",
+        "Region": "West",
+        "Segment": "Balanced Performers",
+        "Revenue_Cr": 516.18986819205
+      },
+      {
+        "Store_Location": "Kolkata",
+        "Region": "East",
+        "Segment": "Balanced Performers",
+        "Revenue_Cr": 510.78323017264995
+      },
+      {
+        "Store_Location": "Ahmedabad",
+        "Region": "West",
+        "Segment": "Growth Opportunities",
+        "Revenue_Cr": 507.83219695415
+      },
+      {
+        "Store_Location": "Hyderabad",
+        "Region": "South",
+        "Segment": "Growth Opportunities",
+        "Revenue_Cr": 504.07762974779996
+      }
+    ]
+  }
+}

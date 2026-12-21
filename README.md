@@ -1,90 +1,97 @@
-# The Data-Driven Social Engagement Initiative
+# Retail Analytics & AI-Powered Sales Forecasting System
 
-A complete, end-to-end Data Science analytics platform built for the **UNLOX Major Project** (`Data_Science_Major_Project_December.pdf`). It unifies content performance tracking, leakage-free ML virality prediction, NLP sentiment & relatability analysis, statistical A/B testing, prescriptive strategy recommendations, interactive growth visualizations, and time-series trend forecasting in an 11-page **Streamlit** dashboard backed by a **PostgreSQL-compatible SQLite** database.
+End-to-end **UNLOX Academy Capstone Project** delivering executive retail analytics, multi-store benchmarking, statistical hypothesis testing, backtested time-series revenue forecasting, and K-Means store segmentation on the **73,000-row** retail sales dataset (`2023-01-01` to `2024-12-31`, `₹4,113.38 Cr` net revenue).
 
-> **Important Dataset Validation Notice:** The supplied Excel file `4877028-Retail_Sales_Data (1) (1).xlsx` (73,000 rows × 19 columns) contains retail store sales transactions — not social media metrics. It is kept isolated in `data/external/` and never mixed into social analytics. See [docs/data_validation_report.md](docs/data_validation_report.md). All default visuals clearly display a **SYNTHETIC DEMO DATA** badge until you upload genuine Instagram/YouTube CSV exports.
+## Project Objectives Covered
 
----
+1. **Multi-store & product-category analysis** — Executive Overview, Product Analytics, and Store Performance scorecards across 8 stores, 4 regions, 5 categories, 15 subcategories, and 20 brands.
+2. **Sales patterns, growth drivers & seasonal trends** — Monthly/weekly/daily trends, weekday & quarterly seasonality, discount elasticity, Welch's t-tests (promotion, holiday, customer type), and Chi-Square independence tests.
+3. **Time-series revenue forecasting** — Backtested comparison of **Moving Average**, **Damped Holt ETS** (pure-NumPy/SciPy L-BFGS-B), and **Gradient Boosting (Lag)** with MAE, RMSE, MAPE, and widening 95% prediction bands.
+4. **Store segmentation** — Standardized **K-Means clustering** with 2D PCA projection, Silhouette score, and segment-level KPI profiles.
+5. **Interactive AI dashboard & deliverables** — Clean SaaS BI Streamlit interface with global cross-filtering, live custom CSV/XLSX upload, automated data-backed recommendations, and downloadable PDF report (`reports/Final_Project_Report.pdf`).
 
-## Key Modules Implemented (All 7)
+## Application Pages (10 Pages)
 
-1. **Content Performance Tracker** (`modules/performance_tracker.py`) — CSV/Excel upload, schema validation & retail-mismatch rejection, engagement rate & save-to-share ratios, rankings, IG/YT official API interfaces.
-2. **Virality Prediction Engine** (`modules/virality_prediction.py`) — Configurable weighted Viral Coefficient (log1p Min-Max scaling) with leakage-free Logistic Regression, Random Forest, and Gradient Boosting pipelines, CV metrics, confusion matrices, permutation feature importance, and live draft predictor.
-3. **Audience Sentiment & Relatability Analyzer** (`modules/sentiment_analysis.py`, `modules/relatability_analysis.py`) — Text cleaning, stopwords (with offline fallback), TextBlob polarity, and independent TF-IDF + Logistic Regression classifiers for **Sentiment** (`Positive`/`Neutral`/`Negative`) vs **Relatability** (`Relatable`/`Neutral`/`Not Relatable`), proving Positive ≠ Relatable.
-4. **A/B Testing Framework** (`modules/ab_testing.py`) — Welch's t-test, Mann-Whitney U, and Chi-Square tests with Cohen's d / Cramér's V effect sizes, configurable α, and small-sample warnings.
-5. **Engagement Optimization Recommender** (`modules/recommendation_engine.py`) — Evidence-backed recommendations for topics, formats, durations, hooks, caption styles, posting hours, and a downloadable 7-day calendar.
-6. **Growth Visualization Dashboard** (`pages/growth.py`) — 11 KPI cards and 12 dynamic Plotly charts synced to date, platform, and topic filters plus Pearson correlation analysis.
-7. **Trend Forecasting Module** (`modules/trend_forecasting.py`) — Momentum scoring, moving averages, and Holt damped / Holt-Winters seasonal ETS forecasting with approximate 90% prediction intervals.
-
----
-
-## Quick Start (Windows / VS Code)
-
-### 1. Create and Activate Virtual Environment (Recommended)
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-### 2. Install Dependencies
-```powershell
-pip install -r requirements.txt
-```
-
-### 3. Bootstrap Database, Train Models & Generate Report Assets
-*(Optional — the app also auto-seeds on first launch, and pre-trained artifacts are already included.)*
-```powershell
-python scripts\bootstrap_and_train.py
-```
-
-### 4. Launch the Streamlit Dashboard
-```powershell
-python -m streamlit run app.py
-```
-Open the URL printed in the terminal (default: `http://localhost:8501`).
-
-### 5. Run Standalone NLP Comment Tagger CLI (PDF Deliverable #3)
-```powershell
-python scripts\tag_comments.py --text "Literally me at 2am overthinking everything"
-python scripts\tag_comments.py --input data\synthetic\synthetic_audience_comments.csv --output data\processed\cleaned_audience_comments.csv
-```
-
-### 6. Run Automated Tests
-```powershell
-python -m pytest -v
-```
-
-*(Note: Using `python -m` avoids Windows `PATH` issues if Python's `Scripts\` folder is not added to `PATH`.)*
-
----
+| Group | Page | Description |
+|-------|------|-------------|
+| **OVERVIEW** | Executive Overview | Net revenue, gross sales, discount leakage, AOV, store/category leaders, monthly trend, regional share. |
+| **ANALYTICS** | Sales Analytics | Daily/weekly/monthly trends, weekday & quarterly seasonality, discount elasticity, Promotion & Holiday Welch t-tests. |
+| **ANALYTICS** | Product Analytics | Category → Subcategory treemap, brand leaderboard, price vs volume scatter, top SKUs, low-stock risk alerts. |
+| **ANALYTICS** | Store Performance | Best/lowest/highest-rated/top-region KPIs, revenue vs units bubble, regional total vs per-store, ratings, units, Store × Category heatmap, full scorecard. |
+| **ANALYTICS** | Customer Insights | New vs Returning economics, payment mode share & trends, category preference, Welch t-test & Chi-Square independence test. |
+| **AI & MACHINE LEARNING** | AI Sales Forecasting | Backtested Moving Average, Damped Holt ETS & Gradient Boosting lag regressor with MAE/RMSE/MAPE, 95% band & CSV export. |
+| **AI & MACHINE LEARNING** | Store Segmentation | Standardized K-Means clustering + 2D PCA projection, Silhouette score & segment averages. |
+| **AI & MACHINE LEARNING** | AI Business Insights | Strictly data-backed prescriptive recommendations & downloadable Markdown brief. |
+| **WORKSPACE** | Data Explorer | Search/filter/paginate transactions, schema & quality audit, CSV/XLSX export, live custom retail file upload. |
+| **WORKSPACE** | Reports & Downloads | One-click downloads for `Final_Project_Report.pdf`, executive brief, evaluation JSON, data dictionary & figure previews. |
 
 ## Project Structure
 
 ```text
 unlox-major-project/
-├── app.py                        # Main Streamlit entrypoint (st.navigation)
-├── config.py                     # Central paths, weights, vocabularies & palette
-├── requirements.txt              # Python dependencies
-├── .env.example                  # Optional API / PostgreSQL environment template
-├── .streamlit/config.toml        # Cohesive light SaaS theme
+├── app.py                        # Main Streamlit entrypoint (navigation + global sidebar filters)
+├── config.py                     # Central paths, required 19-column schema & visual palette
+├── requirements.txt              # Runtime dependencies (lean for Streamlit Community Cloud)
+├── .streamlit/config.toml        # Light SaaS theme & server settings
+├── core/
+│   ├── data_loader.py            # Parquet caching, DD-MM-YYYY date parsing, enrichment & filtering
+│   ├── analytics.py              # KPI, store, region, category, brand & SciPy hypothesis tests
+│   ├── ml_models.py              # Forecasting backtest, K-Means segmentation & insights engine
+│   └── charts.py                 # Reusable Plotly chart builders
+├── ui/
+│   └── components.py             # Custom SaaS card CSS, headers, KPI cards & formatters
+├── pages/                        # All 10 Streamlit multipage views
 ├── data/
-│   ├── raw/                      # Untouched archive of user uploads
-│   ├── processed/                # Cleaned social content & 7-day calendar CSVs
-│   ├── synthetic/                # Clearly labeled synthetic demo CSVs + example series
-│   └── external/                 # Isolated retail Excel reference workbook
-├── database/
-│   ├── schema.sql                # PostgreSQL-compatible SQLite DDL (9 tables)
-│   └── db_connection.py          # SQLAlchemy Core DatabaseManager
-├── modules/                      # All 7 core analytics engines + preprocessing/reports
-├── models/                       # Persisted joblib pipelines & JSON evaluation metadata
-├── pages/                        # 11 interactive Streamlit dashboard pages
-├── utils/                        # Validation, UI helpers, Plotly chart builders
+│   ├── 4877028-Retail_Sales_Data.xlsx   # Authoritative raw workbook (73,000 rows × 19 columns)
+│   └── retail_sales_cache.parquet       # Pre-built fast cache (4.26 MB)
+├── docs/
+│   └── data_dictionary.md        # Complete raw + derived column specification
+├── reports/
+│   ├── Final_Project_Report.pdf  # Generated capstone PDF report
+│   ├── retail_executive_brief.md # Generated executive summary
+│   ├── model_evaluation_summary.json
+│   └── figures/                  # High-DPI Matplotlib/Seaborn figures embedded in PDF
 ├── scripts/
-│   └── bootstrap_and_train.py    # Reproducible seeding, training & chart generation
-├── reports/                      # PDF Final Project Report, JSON audits & PNG figures
-├── docs/                         # Data Validation Report, Data Dictionary, API Guide
-└── tests/                        # Automated pytest suite
+│   └── generate_report.py        # Reproducible report & figure generator
+└── tests/
+    └── test_retail_app.py        # Automated pytest suite
 ```
 
-## Optional API Credentials
-Copy `.env.example` to `.env` to activate live **Instagram Graph API** or **YouTube Data API v3** integration stubs, or to switch `DATABASE_URL` to PostgreSQL. See [docs/api_integration_guide.md](docs/api_integration_guide.md).
+## Run Locally (Windows PowerShell)
+
+```powershell
+# 1. Install runtime dependencies
+python -m pip install -r requirements.txt
+
+# 2. Launch the interactive dashboard
+python -m streamlit run app.py
+```
+
+> Using `python -m streamlit run app.py` works even when Python's `Scripts\` folder is not added to your Windows `PATH`.
+
+## Run Automated Tests
+
+```powershell
+python -m pytest -v
+```
+
+## Regenerate Report & Figures (Optional)
+
+Requires `matplotlib`, `seaborn`, and `reportlab` installed locally:
+
+```powershell
+python -m pip install matplotlib seaborn reportlab
+python scripts/generate_report.py
+```
+
+## Deploy Free to Streamlit Community Cloud
+
+1. Push this repository (including `data/retail_sales_cache.parquet`) to GitHub:
+   ```powershell
+   git add .
+   git commit -m "Convert project to Retail Analytics & AI Sales Forecasting System"
+   git push origin main
+   ```
+2. Visit [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
+3. Click **New app**, choose your repository, branch `main`, and set **Main file path:** `app.py`.
+4. Click **Deploy** — the Parquet cache loads all 73,000 rows in < 0.2s.

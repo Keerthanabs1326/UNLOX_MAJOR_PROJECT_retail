@@ -12,7 +12,7 @@ venv/
 env/
 ENV/
 
-# Secrets & local environment variables (keep .env.example)
+# Secrets & local environment variables
 .env
 .env.local
 .env.*.local
@@ -23,10 +23,6 @@ ENV/
 .streamlit/secrets.toml
 .streamlit/credentials.toml
 
-# Uploaded raw user datasets (keep folder structure only)
-data/raw/*
-!data/raw/.gitkeep
-
 # Temporary / OS / IDE files
 .DS_Store
 Thumbs.db
@@ -36,8 +32,6 @@ desktop.ini
 .vscode/
 .idea/
 
-# Optional: uncomment if you do not want to commit the local SQLite database
-# database/social_engagement.db
-
-# Optional: uncomment if you do not want to commit the isolated retail reference file
-# data/external/4877028-Retail_Sales_Data.xlsx
+# Ignore leftover locked SQLite db from superseded app if still open
+database/*.db
+data/raw/*

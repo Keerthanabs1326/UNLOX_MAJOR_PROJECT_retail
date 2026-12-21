@@ -1,136 +1,104 @@
-"""Page 10: Reports & Downloads — PDF Report, Cleaned Datasets, Model Metrics & Example Series."""
+"""Page 10: Reports & Downloads — Download generated PDF report, executive brief, metrics JSON & docs."""
 
 from __future__ import annotations
 
-import json
+from pathlib import Path
+
 import pandas as pd
 import streamlit as st
 
 import config
-from database.db_connection import get_db
-from modules.recommendation_engine import generate_7day_content_calendar
-from modules.report_generator import generate_final_pdf_report
-from utils.helpers import (
-    dataframe_to_csv_bytes,
-    dataframe_to_excel_bytes,
-    infer_data_source_mode,
-    render_page_header,
-    render_section_header,
-)
+from ui.components import render_header
 
-db = get_db()
-content_df = db.fetch_content_dataframe()
-comments_df = db.fetch_comments_with_predictions()
-trends_df = db.fetch_trends_dataframe(include_forecast=True)
-ab_df = db.fetch_ab_experiments()
-calendar_df = generate_7day_content_calendar(content_df, comments_df) if not content_df.empty else pd.DataFrame()
-
-render_page_header(
+df: pd.DataFrame = st.session_state.get("filtered_retail_df", pd.DataFrame())
+render_header(
     title="Reports & Downloads",
-    subtitle="Generate and download the reproducible 20-section PDF Final Project Report, cleaned datasets, Excel workbooks, NLP outputs, and the example content series deliverable.",
-    data_source_mode=infer_data_source_mode(content_df),
+    subtitle="Access reproducible project deliverables: Final PDF Report, executive summary, model evaluation metrics, data dictionary, and filtered dataset export.",
+    icon="📄",
+    filtered_df=df,
 )
 
-render_section_header("1. Final Project Report (PDF)")
-pdf_path = config.REPORTS_DIR / "Final_Project_Report.pdf"
+reports_dir = config.BASE_DIR / "reports"
+docs_dir = config.BASE_DIR / "docs"
 
-col_p1, col_p2 = st.columns([1.4, 1])
-with col_p1:
-    st.write(
-        "The PDF report includes all 20 required sections: Introduction, Problem Statement, Objectives, "
-        "System Architecture & Workflow Diagrams, Retail Excel Mismatch Audit, EDA Figures, ML/NLP Metrics, "
-        "A/B Test Outcomes, Trend Forecasts, Limitations, and Conclusions."
-    )
-with col_p2:
-    if st.button("Generate / Refresh PDF Final Report", type="primary", width="stretch"):
-        with st.spinner("Building PDF report with embedded figures..."):
-            pdf_path = generate_final_pdf_report(content_df, comments_df, calendar_df, pdf_path)
-        st.success(f"Generated `{pdf_path.name}` ({pdf_path.stat().st_size / 1024:.1f} KB)!")
+artifacts = [
+    {
+        "title": "Final Project Report (.pdf)",
+        "path": reports_dir / "Final_Project_Report.pdf",
+        "mime": "application/pdf",
+        "desc": "Publication-style capstone PDF covering objectives, dataset profile, EDA figures, statistical tests, AI forecasting backtests, K-Means store segmentation, and business recommendations.",
+    },
+    {
+        "title": "Executive Strategy Brief (.md)",
+        "path": reports_dir / "retail_executive_brief.md",
+        "mime": "text/markdown",
+        "desc": "Management-ready summary of verified KPIs, store rankings, statistical test findings, forecast projections, and 7 data-backed action items.",
+    },
+    {
+        "title": "Model Evaluation Summary (.json)",
+        "path": reports_dir / "model_evaluation_summary.json",
+        "mime": "application/json",
+        "desc": "Machine-readable JSON snapshot of forecasting backtest metrics (MAPE, RMSE, MAE), K-Means silhouette score, and Welch/Chi-Square test statistics.",
+    },
+    {
+        "title": "Data Dictionary (.md)",
+        "path": docs_dir / "data_dictionary.md",
+        "mime": "text/markdown",
+        "desc": "Complete schema reference documenting all 19 raw columns and derived financial/calendar features.",
+    },
+]
 
-if pdf_path.exists():
-    st.download_button(
-        "📥 Download Final_Project_Report.pdf",
-        data=pdf_path.read_bytes(),
-        file_name="Final_Project_Report.pdf",
-        mime="application/pdf",
-        width="content",
-    )
+c1, c2 = st.columns(2)
+for idx, item in enumerate(artifacts):
+    col = c1 if idx % 2 == 0 else c2
+    p: Path = item["path"]
+    with col:
+        with st.container(border=True):
+            st.markdown(f"**{item['title']}**")
+            st.caption(item["desc"])
+            if p.exists():
+                size_kb = p.stat().st_size / 1024.0
+                st.caption(f"Ready • `{p.name}` ({size_kb:,.1f} KB)")
+                st.download_button(
+                    label=f"Download {p.name}",
+                    data=p.read_bytes(),
+                    file_name=p.name,
+                    mime=item["mime"],
+                    type="primary" if p.suffix == ".pdf" else "secondary",
+                    width="stretch",
+                    key=f"dl_{p.name}",
+                )
+            else:
+                st.warning(f"Not generated yet (`{p.relative_to(config.BASE_DIR)}`). Run `python scripts/generate_report.py`.")
 
-render_section_header("2. Structured Data & Deliverable Exports")
-d1, d2, d3 = st.columns(3)
-with d1:
-    st.download_button(
-        "Download Cleaned Social Content (.csv)",
-        data=dataframe_to_csv_bytes(content_df),
-        file_name="cleaned_social_content.csv",
-        mime="text/csv",
-        width="stretch",
-    )
-with d2:
-    st.download_button(
-        "Download Tagged Comments (.csv)",
-        data=dataframe_to_csv_bytes(comments_df),
-        file_name="tagged_audience_comments.csv",
-        mime="text/csv",
-        width="stretch",
-    )
-with d3:
-    st.download_button(
-        "Download 7-Day Content Calendar (.csv)",
-        data=dataframe_to_csv_bytes(calendar_df),
-        file_name="recommended_7day_calendar.csv",
-        mime="text/csv",
-        width="stretch",
-    )
+st.markdown("<div style='height:0.5rem;'></div>", unsafe_allow_html=True)
 
-d4, d5, d6 = st.columns(3)
-with d4:
-    excel_bytes = dataframe_to_excel_bytes(
-        {
-            "Content_Performance": content_df,
-            "Tagged_Comments": comments_df,
-            "AB_Experiments": ab_df,
-            "7Day_Calendar": calendar_df,
-            "Trends": trends_df,
-        }
-    )
-    st.download_button(
-        "Download Complete Analytics Workbook (.xlsx)",
-        data=excel_bytes,
-        file_name="social_engagement_analytics_workbook.xlsx",
-        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        width="stretch",
-    )
-with d5:
-    series_path = config.SYNTHETIC_CONTENT_SERIES_CSV
-    if series_path.exists():
+with st.container(border=True):
+    st.markdown('<div class="ret-sec-title">Quick Export: Active Filtered Transactions</div>', unsafe_allow_html=True)
+    if df.empty:
+        st.info("No active rows match the current sidebar filters.")
+    else:
+        export_cols = [c for c in config.REQUIRED_RETAIL_COLUMNS if c in df.columns]
+        st.caption(f"Exports **{len(df):,}** currently filtered transactions with the 19 core retail columns.")
         st.download_button(
-            "Download Example Content Series (.csv)",
-            data=series_path.read_bytes(),
-            file_name="example_content_series_the_unspoken_20s.csv",
+            label="Download Active Filtered Data (.csv)",
+            data=df[export_cols].to_csv(index=False).encode("utf-8"),
+            file_name="filtered_retail_sales.csv",
             mime="text/csv",
             width="stretch",
         )
-with d6:
-    eval_path = config.REPORTS_DIR / "model_evaluation_report.json"
-    if eval_path.exists():
-        st.download_button(
-            "Download Model Evaluation Metrics (.json)",
-            data=eval_path.read_bytes(),
-            file_name="model_evaluation_report.json",
-            mime="application/json",
-            width="stretch",
-        )
 
-render_section_header("3. Deliverable E — Example Content Series ('The Unspoken 20s')")
-if config.SYNTHETIC_CONTENT_SERIES_CSV.exists():
-    st.dataframe(pd.read_csv(config.SYNTHETIC_CONTENT_SERIES_CSV), width="stretch", hide_index=True)
+brief_path = reports_dir / "retail_executive_brief.md"
+if brief_path.exists():
+    with st.expander("Preview Executive Strategy Brief", expanded=False):
+        st.markdown(brief_path.read_text(encoding="utf-8"))
 
-render_section_header("4. Generated Markdown Validation & Evaluation Reports")
-for doc_file, label in [
-    (config.DOCS_DIR / "data_validation_report.md", "Data Validation Report (PDF vs Retail Excel)"),
-    (config.REPORTS_DIR / "strategy_report.md", "Data-Backed Strategy Report"),
-]:
-    if doc_file.exists():
-        with st.expander(label, expanded=False):
-            st.markdown(doc_file.read_text(encoding="utf-8"))
+fig_dir = reports_dir / "figures"
+if fig_dir.exists():
+    pngs = sorted(fig_dir.glob("*.png"))
+    if pngs:
+        with st.expander(f"Preview Generated Report Figures ({len(pngs)})", expanded=False):
+            g_cols = st.columns(2)
+            for i, img_path in enumerate(pngs):
+                with g_cols[i % 2]:
+                    st.image(str(img_path), caption=img_path.stem.replace("_", " ").title(), width="stretch")
