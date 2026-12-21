@@ -1,0 +1,256 @@
+{
+  "file": "4877028-Retail_Sales_Data (1) (1).xlsx",
+  "sheets": [
+    "Sheet1"
+  ],
+  "sheet_details": {
+    "Sheet1": {
+      "rows": 73000,
+      "columns": 19,
+      "column_names": [
+        "Date",
+        "Store_ID",
+        "Store_Location",
+        "Product_ID",
+        "Product_Category",
+        "Product_Subcategory",
+        "Brand",
+        "Unit_Price",
+        "Units_Sold",
+        "Total_Sales",
+        "Discount_Percentage",
+        "Revenue",
+        "Customer_Type",
+        "Payment_Mode",
+        "Promotion_Applied",
+        "Stock_On_Hand",
+        "Store_Rating",
+        "Region",
+        "Holiday_Flag"
+      ],
+      "dtypes": {
+        "Date": "object",
+        "Store_ID": "str",
+        "Store_Location": "str",
+        "Product_ID": "str",
+        "Product_Category": "str",
+        "Product_Subcategory": "str",
+        "Brand": "str",
+        "Unit_Price": "float64",
+        "Units_Sold": "int64",
+        "Total_Sales": "float64",
+        "Discount_Percentage": "int64",
+        "Revenue": "float64",
+        "Customer_Type": "str",
+        "Payment_Mode": "str",
+        "Promotion_Applied": "str",
+        "Stock_On_Hand": "int64",
+        "Store_Rating": "float64",
+        "Region": "str",
+        "Holiday_Flag": "int64"
+      },
+      "missing_values": {
+        "Date": 0,
+        "Store_ID": 0,
+        "Store_Location": 0,
+        "Product_ID": 0,
+        "Product_Category": 0,
+        "Product_Subcategory": 0,
+        "Brand": 0,
+        "Unit_Price": 0,
+        "Units_Sold": 0,
+        "Total_Sales": 0,
+        "Discount_Percentage": 0,
+        "Revenue": 0,
+        "Customer_Type": 0,
+        "Payment_Mode": 0,
+        "Promotion_Applied": 0,
+        "Stock_On_Hand": 0,
+        "Store_Rating": 0,
+        "Region": 0,
+        "Holiday_Flag": 0
+      },
+      "total_missing": 0,
+      "duplicate_rows": 0,
+      "date_min": "2023-01-01",
+      "date_max": "2024-12-31",
+      "date_unparseable": 0,
+      "numeric_summary": {
+        "Unit_Price": {
+          "count": 73000.0,
+          "mean": 25110.21,
+          "std": 14393.61,
+          "min": 100.11,
+          "25%": 12728.86,
+          "50%": 25071.8,
+          "75%": 37557.34,
+          "max": 49999.85
+        },
+        "Units_Sold": {
+          "count": 73000.0,
+          "mean": 24.89,
+          "std": 14.13,
+          "min": 1.0,
+          "25%": 13.0,
+          "50%": 25.0,
+          "75%": 37.0,
+          "max": 49.0
+        },
+        "Total_Sales": {
+          "count": 73000.0,
+          "mean": 626138.24,
+          "std": 544854.84,
+          "min": 144.7,
+          "25%": 175985.23,
+          "50%": 471357.72,
+          "75%": 953986.38,
+          "max": 2447350.08
+        },
+        "Discount_Percentage": {
+          "count": 73000.0,
+          "mean": 10.01,
+          "std": 7.06,
+          "min": 0.0,
+          "25%": 5.0,
+          "50%": 10.0,
+          "75%": 15.0,
+          "max": 20.0
+        },
+        "Revenue": {
+          "count": 73000.0,
+          "mean": 563476.48,
+          "std": 493890.52,
+          "min": 123.0,
+          "25%": 157537.66,
+          "50%": 422356.45,
+          "75%": 857115.59,
+          "max": 2447350.08
+        },
+        "Stock_On_Hand": {
+          "count": 73000.0,
+          "mean": 274.62,
+          "std": 129.66,
+          "min": 50.0,
+          "25%": 162.0,
+          "50%": 274.0,
+          "75%": 387.0,
+          "max": 499.0
+        },
+        "Store_Rating": {
+          "count": 73000.0,
+          "mean": 4.25,
+          "std": 0.43,
+          "min": 3.5,
+          "25%": 3.9,
+          "50%": 4.2,
+          "75%": 4.6,
+          "max": 5.0
+        },
+        "Holiday_Flag": {
+          "count": 73000.0,
+          "mean": 0.01,
+          "std": 0.11,
+          "min": 0.0,
+          "25%": 0.0,
+          "50%": 0.0,
+          "75%": 0.0,
+          "max": 1.0
+        }
+      },
+      "categorical_summary": {
+        "Store_ID": {
+          "unique": 8,
+          "top_values": {
+            "STR_105": 9254,
+            "STR_104": 9186,
+            "STR_102": 9174,
+            "STR_103": 9173,
+            "STR_107": 9136
+          }
+        },
+        "Store_Location": {
+          "unique": 8,
+          "top_values": {
+            "Pune": 9254,
+            "Chennai": 9186,
+            "Bangalore": 9174,
+            "Delhi": 9173,
+            "Kolkata": 9136
+          }
+        },
+        "Product_ID": {
+          "unique": 998,
+          "top_values": {
+            "PRD_713": 106,
+            "PRD_379": 99,
+            "PRD_885": 99,
+            "PRD_727": 98,
+            "PRD_041": 97
+          }
+        },
+        "Product_Category": {
+          "unique": 5,
+          "top_values": {
+            "Sports": 14711,
+            "Home Appliances": 14651,
+            "Electronics": 14640,
+            "Fashion": 14533,
+            "Groceries": 14465
+          }
+        },
+        "Product_Subcategory": {
+          "unique": 15,
+          "top_values": {
+            "Laptops": 4989,
+            "Gym Equipment": 4966,
+            "Outdoor": 4933,
+            "Cleaning": 4907,
+            "Kitchen": 4872
+          }
+        },
+        "Brand": {
+          "unique": 20,
+          "top_values": {
+            "OnePlus": 3714,
+            "Adidas": 3713,
+            "Yonex": 3705,
+            "Philips": 3699,
+            "Amul": 3692
+          }
+        },
+        "Customer_Type": {
+          "unique": 2,
+          "top_values": {
+            "Returning": 43782,
+            "New": 29218
+          }
+        },
+        "Payment_Mode": {
+          "unique": 4,
+          "top_values": {
+            "Credit Card": 18354,
+            "Debit Card": 18338,
+            "UPI": 18161,
+            "Cash": 18147
+          }
+        },
+        "Promotion_Applied": {
+          "unique": 2,
+          "top_values": {
+            "No": 51151,
+            "Yes": 21849
+          }
+        },
+        "Region": {
+          "unique": 4,
+          "top_values": {
+            "South": 27374,
+            "West": 27317,
+            "North": 9173,
+            "East": 9136
+          }
+        }
+      }
+    }
+  }
+}

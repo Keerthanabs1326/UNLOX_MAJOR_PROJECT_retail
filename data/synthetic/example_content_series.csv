@@ -1,0 +1,11 @@
+episode_id,series_name,topic,content_format,hook_type,caption_style,duration_seconds,working_title,target_emotion,primary_kpi,data_source
+SER_001,The Unspoken 20s,Social Anxiety,Reel,Visual Hook,Empathetic Story,38,POV: Rehearsing 'Here' 12 times before attendance,Recognition & Relief,Shares + Saves,example_content_series
+SER_002,The Unspoken 20s,Burnout & Work-Life Balance,Reel,Story Hook,Empathetic Story,45,The Sunday Scaries aren't laziness — it's nervous system fatigue,Recognition & Relief,Shares + Saves,example_content_series
+SER_003,The Unspoken 20s,Overthinking & Self-Doubt,Short,Visual Hook,Relatable One-Liner,32,Replaying a 2-second text typo at 2:14 AM,Recognition & Relief,Shares + Saves,example_content_series
+SER_004,The Unspoken 20s,Imposter Syndrome,Carousel,Text Hook,Listicle / Tips,0,5 signs you're actually competent (even if you feel like a fraud),Recognition & Relief,Shares + Saves,example_content_series
+SER_005,The Unspoken 20s,Friendship & Loneliness,Reel,Story Hook,Empathetic Story,52,Why making friends after 22 feels like a part-time job,Recognition & Relief,Shares + Saves,example_content_series
+SER_006,The Unspoken 20s,Financial Stress,Short,Visual Hook,Relatable One-Liner,29,Opening my banking app with emotional support music,Recognition & Relief,Shares + Saves,example_content_series
+SER_007,The Unspoken 20s,Dating & Relationships,Carousel,Question Hook,Direct Question CTA,0,Green flags vs butterflies: which one feels calm?,Recognition & Relief,Shares + Saves,example_content_series
+SER_008,The Unspoken 20s,Productivity & Procrastination,Long-Form Video,Story Hook,Myth-Busting,480,Why your 5 AM routine failed (and what works instead),Recognition & Relief,Shares + Saves,example_content_series
+SER_009,The Unspoken 20s,Overthinking & Self-Doubt,Reel,Visual Hook,Empathetic Story,41,How to stop turning silence into a worst-case story,Recognition & Relief,Shares + Saves,example_content_series
+SER_010,The Unspoken 20s,Burnout & Work-Life Balance,Short,Visual Hook,Listicle / Tips,36,3 micro-breaks that actually restore your energy,Recognition & Relief,Shares + Saves,example_content_series
